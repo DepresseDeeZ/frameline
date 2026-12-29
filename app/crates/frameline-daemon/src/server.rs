@@ -463,6 +463,8 @@ mod win_pipe {
             let mut writer = &handle;
             let _ = handle_stream(service, &mut reader, &mut writer);
 
+            // Note: synchronous FlushFileBuffers can block a single-threaded pipe server if a client
+            // stops reading before closing; future hardening can move to overlapped I/O + timeout.
             // SAFETY: `handle.0` is owned and we finish each client cleanly before awaiting the next.
             unsafe {
                 let _ = FlushFileBuffers(handle.0);

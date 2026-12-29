@@ -1,0 +1,93 @@
+name: Frameline CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  build-and-test:
+    name: Build, Test & Clippy (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: app
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux GUI dev libraries (eframe/glow)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pkg-config libgl1-mesa-dev libxi-dev libxrandr-dev libxcursor-dev \
+            libxkbcommon-dev libwayland-dev
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: app
+
+      - name: Check workspace DAG invariants
+        shell: pwsh
+        run: |
+          $meta = cargo metadata --no-deps --format-version 1 | ConvertFrom-Json
+          foreach ($pkg in $meta.packages) {
+            if ($pkg.name -in @("frameline-cli", "frameline-ui")) {
+              $wsDeps = $pkg.dependencies | Where-Object { $_.name -like "frameline-*" } | ForEach-Object { $_.name }
+              if (($wsDeps -join ",") -ne "frameline-core") {
+                Write-Error "$($pkg.name) violates strict DAG: [$($wsDeps -join ', ')]"
+                exit 1
+              }
+            }
+          }
+          Write-Host "Strict acyclic DAG verified."
+
+      - name: Check workspace
+        run: cargo check --workspace --all-targets
+
+      - name: Test workspace
+        run: cargo test --workspace
+
+      - name: Clippy (-D warnings)
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Release build
+        run: cargo build --release --workspace
+
+      - name: Offline CLI smoke tests
+        shell: pwsh
+        run: |
+          $exe = if ($env:RUNNER_OS -eq "Windows") { ".\target\release\frameline.exe" } else { "./target/release/frameline" }
+          & $exe bench self-test
+          & $exe dual-gpu --gen 3 --width 4 --res 3840x2160 --bpp 8 --base-fps 60 --offline
+
+  license-audit:
+    name: License & Advisory Gate (cargo-deny)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check licenses advisories bans sources
+          manifest-path: app/Cargo.toml

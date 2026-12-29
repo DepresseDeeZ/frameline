@@ -104,7 +104,7 @@ pub fn parse_presentmon_frame_type(raw: &str) -> FrameType {
     } else if lower.contains("generated")
         || lower.contains("interpolat")
         || lower.contains("frame_gen")
-        || lower.contains("fg")
+        || lower.split(|c: char| !c.is_ascii_alphanumeric()).any(|tok| matches!(tok, "fg" | "afmf" | "lsfg" | "mfg"))
         || lower.contains("dlss_g")
         || lower.contains("fsr3")
         || lower.contains("xess")
