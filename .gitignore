@@ -1,0 +1,18 @@
+# Third-party cloned repositories studied in Phase A (never redistributed here)
+study/
+
+# Build artifacts
+app/target/
+**/target/
+node_modules/
+dist/
+build/
+
+# Local config, secrets, logs, OS files
+.env
+.env.*
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
