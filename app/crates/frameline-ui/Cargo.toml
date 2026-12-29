@@ -1,0 +1,12 @@
+[package]
+name = "frameline-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+eframe = { version = "0.31", default-features = false, features = ["default_fonts", "glow", "x11", "wayland"] }
+frameline-core = { workspace = true }
+
+[lints]
+workspace = true

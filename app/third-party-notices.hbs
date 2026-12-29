@@ -1,0 +1,22 @@
+# Third-Party Notices
+
+This product (**Frameline**, licensed under Apache-2.0) incorporates or depends on the following third-party open-source packages.
+
+## License Overview
+{{#each overview}}
+- {{name}} ({{count}})
+{{/each}}
+
+## Dependency Licenses
+{{#each licenses}}
+---
+
+### {{name}}
+{{#each used_by}}
+- {{crate.name}} {{crate.version}}{{#if crate.repository}} — {{crate.repository}}{{/if}}
+{{/each}}
+
+```text
+{{{text}}}
+```
+{{/each}}

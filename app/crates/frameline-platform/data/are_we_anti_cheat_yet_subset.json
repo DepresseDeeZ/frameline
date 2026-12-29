@@ -1,0 +1,140 @@
+[
+  {
+    "name": "Counter-Strike 2",
+    "status": "Supported",
+    "anticheats": ["Valve Anti-Cheat"],
+    "storeIds": { "steam": "730" }
+  },
+  {
+    "name": "Apex Legends",
+    "status": "Denied",
+    "anticheats": ["Easy Anti-Cheat"],
+    "storeIds": { "steam": "1172470" }
+  },
+  {
+    "name": "Fortnite",
+    "status": "Denied",
+    "anticheats": ["Easy Anti-Cheat"],
+    "storeIds": {}
+  },
+  {
+    "name": "VALORANT",
+    "status": "Denied",
+    "anticheats": ["Vanguard"],
+    "storeIds": {}
+  },
+  {
+    "name": "League of Legends",
+    "status": "Denied",
+    "anticheats": ["Vanguard"],
+    "storeIds": {}
+  },
+  {
+    "name": "Destiny 2",
+    "status": "Denied",
+    "anticheats": ["BattlEye"],
+    "storeIds": { "steam": "1085660" }
+  },
+  {
+    "name": "Tom Clancy's Rainbow Six Siege",
+    "status": "Denied",
+    "anticheats": ["BattlEye"],
+    "storeIds": { "steam": "359550" }
+  },
+  {
+    "name": "Escape from Tarkov",
+    "status": "Running",
+    "anticheats": ["BattlEye"],
+    "storeIds": {}
+  },
+  {
+    "name": "Call of Duty",
+    "status": "Denied",
+    "anticheats": ["RICOCHET"],
+    "storeIds": { "steam": "1938090" }
+  },
+  {
+    "name": "EA SPORTS FC 25",
+    "status": "Denied",
+    "anticheats": ["EA AntiCheat"],
+    "storeIds": { "steam": "2669320" }
+  },
+  {
+    "name": "Battlefield 2042",
+    "status": "Denied",
+    "anticheats": ["EA AntiCheat"],
+    "storeIds": { "steam": "1517290" }
+  },
+  {
+    "name": "HELLDIVERS 2",
+    "status": "Running",
+    "anticheats": ["nProtect GameGuard"],
+    "storeIds": { "steam": "553850" }
+  },
+  {
+    "name": "ELDEN RING",
+    "status": "Running",
+    "anticheats": ["Easy Anti-Cheat"],
+    "storeIds": { "steam": "1245620" }
+  },
+  {
+    "name": "Dead by Daylight",
+    "status": "Running",
+    "anticheats": ["Easy Anti-Cheat"],
+    "storeIds": { "steam": "381210" }
+  },
+  {
+    "name": "War Thunder",
+    "status": "Running",
+    "anticheats": ["BattlEye"],
+    "storeIds": { "steam": "236390" }
+  },
+  {
+    "name": "Rust",
+    "status": "Running",
+    "anticheats": ["Easy Anti-Cheat"],
+    "storeIds": { "steam": "252490" }
+  },
+  {
+    "name": "DayZ",
+    "status": "Running",
+    "anticheats": ["BattlEye"],
+    "storeIds": { "steam": "221100" }
+  },
+  {
+    "name": "Cyberpunk 2077",
+    "status": "Supported",
+    "anticheats": [],
+    "storeIds": { "steam": "1091500" }
+  },
+  {
+    "name": "Baldur's Gate 3",
+    "status": "Supported",
+    "anticheats": [],
+    "storeIds": { "steam": "1086940" }
+  },
+  {
+    "name": "The Witcher 3: Wild Hunt",
+    "status": "Supported",
+    "anticheats": [],
+    "storeIds": { "steam": "292030" }
+  },
+  {
+    "name": "Hades",
+    "status": "Supported",
+    "anticheats": [],
+    "storeIds": { "steam": "1145360" }
+  },
+  {
+    "name": "Hollow Knight",
+    "status": "Supported",
+    "anticheats": [],
+    "storeIds": { "steam": "367520" }
+  },
+  {
+    "name": "Stardew Valley",
+    "status": "Supported",
+    "anticheats": [],
+    "storeIds": { "steam": "413150" }
+  }
+]

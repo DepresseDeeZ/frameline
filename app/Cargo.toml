@@ -1,0 +1,38 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/frameline-core",
+    "crates/frameline-profiles",
+    "crates/frameline-revert",
+    "crates/frameline-metrics",
+    "crates/frameline-platform",
+    "crates/frameline-daemon",
+    "crates/frameline-cli",
+    "crates/frameline-ui",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/DepresseDeeZ/frameline"
+rust-version = "1.85"
+
+[workspace.dependencies]
+frameline-core = { path = "crates/frameline-core" }
+frameline-profiles = { path = "crates/frameline-profiles" }
+frameline-revert = { path = "crates/frameline-revert" }
+frameline-metrics = { path = "crates/frameline-metrics" }
+frameline-platform = { path = "crates/frameline-platform" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+todo = "deny"
+unimplemented = "deny"

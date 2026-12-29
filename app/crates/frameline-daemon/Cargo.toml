@@ -1,0 +1,21 @@
+[package]
+name = "frameline-daemon"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+frameline-core = { workspace = true }
+frameline-profiles = { workspace = true }
+frameline-revert = { workspace = true }
+frameline-metrics = { workspace = true }
+frameline-platform = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true
