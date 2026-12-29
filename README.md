@@ -8,10 +8,10 @@ Frameline (formerly codenamed GPB) is designed around a tiny native Rust backgro
 
 - **Phase A — Existing Tool Studies:** **Complete & Verified** (8/8 reports in [`study-notes/`](study-notes/))
 - **Phase B — Platform & Domain Research:** **Complete & Verified** (9/9 reports in [`research/`](research/))
-- **Phase C — Feasibility & Architecture Design:** In progress (`feasibility.md`, `design.md`)
-- **Phase D — Execution Plan & Build Prompt:** Pending (`plan.md`, `build-prompt.md`)
-- **Phase E — Build (Rust Workspace + Tests):** Pending
-- **Phase F — Final Delivery (`GPB-Full-Plan.md`, `BUILD.md`, `USER_GUIDE.md`):** Pending
+- **Phase C — Feasibility & Architecture Design:** **Complete & Verified** ([`feasibility.md`](feasibility.md), [`design.md`](design.md))
+- **Phase D — Execution Plan & Build Prompt:** **Complete & Verified** ([`plan.md`](plan.md), [`build-prompt.md`](build-prompt.md))
+- **Phase E — Build (Rust Workspace + Tests):** Pending user approval & Rust toolchain (`rustup`/`cargo`)
+- **Phase F — Final Plan Bundle:** [`GPB-Full-Plan.md`](GPB-Full-Plan.md) ready (source build, `BUILD.md`, `USER_GUIDE.md` follow Phase E)
 
 ## Phase A — Existing Tool Studies (`study-notes/`)
 
