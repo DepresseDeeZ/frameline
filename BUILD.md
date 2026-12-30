@@ -221,7 +221,12 @@ Before declaring a local build ready:
 
 To keep status reporting strictly honest, the following items are **NOT yet built, executed, or validated on real hardware** as of `2026-12-30`:
 
-- **Windows `--release` build** (only `debug` binaries verified so far: `4.06 MB`, `7.03 MB`, `11.16 MB`)
+- **Windows `--release` build** — **Verified `2026-12-30`:**
+  - `frameline.exe` (CLI): **`1.83 MiB`** (`1,918,464 B`)
+  - `frameline-daemon.exe` (Daemon): **`3.79 MiB`** (`3,969,024 B`)
+  - `frameline-ui.exe` (Native `eframe`/`egui` `glow` UI): **`5.20 MiB`** (`5,448,192 B`)
+  - Live Windows Named Pipe IPC smoke test (`status`, `healthcheck`, `dual-gpu`, `diff`, 3 s idle window): **`PrivateMemorySize64 = 1.05 MiB`**, **`WorkingSet64 = 10.10 MiB`**, **`0.00 ms` idle CPU delta**, **`0 B` idle disk writes**. *(3 s smoke test only; full M7 `30+30 min` soak still pending.)*
+- **GitHub Actions cross-platform CI (`.github/workflows/ci.yml`)** — Added for `windows-latest`, `ubuntu-latest`, `macos-latest` (Apple Silicon), and `cargo-deny` license gate.
 - **Unix `SO_PEERCRED` (Linux) / `LOCAL_PEERCRED` (macOS) wiring** inside `frameline-daemon/src/server.rs` (sockets currently enforce `0700` dir / `0600` file perms; peer-UID call to `authorize_peer_uid` pending Linux/macOS CI verification)
 - **`cargo-deny` and `cargo-about`** license/advisory/notice generation runs
 - **Live Linux builds & tests** (Arch/CachyOS, Fedora/Nobara, Ubuntu)

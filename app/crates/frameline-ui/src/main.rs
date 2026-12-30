@@ -5,12 +5,18 @@
 //! Releases 100% of GUI and GPU memory on window close — zero background
 //! tray WebView or resident polling process.
 
+#![cfg_attr(windows, windows_subsystem = "windows")]
 #![forbid(unsafe_code)]
 
 use eframe::egui;
 use frameline_ui::FramelineApp;
+use frameline_ui::ipc_client::{IpcClient, default_ipc_endpoint};
 
 fn main() -> eframe::Result {
+    // One-click standalone UX: auto-launch sibling `frameline-daemon` if not already running.
+    let mut client = IpcClient::new(default_ipc_endpoint());
+    let _ = client.ensure_daemon_running();
+
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([1080.0, 720.0])

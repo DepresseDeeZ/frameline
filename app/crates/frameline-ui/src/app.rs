@@ -40,8 +40,11 @@ impl FramelineApp {
     pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
         cc.egui_ctx.set_visuals(egui::Visuals::dark());
         let mut app = Self::new_headless();
-        // Best-effort initial status probe; never blocks or panics if daemon is offline.
+        // Best-effort initial status probe & conflict audit; never blocks or panics if daemon is offline.
         app.dispatch_intent(SessionIntent::RefreshStatus);
+        if app.state.daemon_connected {
+            app.dispatch_intent(SessionIntent::AuditConflicts);
+        }
         app
     }
 
@@ -56,6 +59,24 @@ impl FramelineApp {
     }
 
     fn dispatch_intent(&mut self, intent: SessionIntent) {
+        if let SessionIntent::StartSession { .. } = &intent {
+            // Ensure the displayed/edited profile exists on disk in the daemon before starting.
+            self.state.sync_profile_text_fields();
+            let _ = self.ipc.ensure_daemon_running();
+            let save_cmd = frameline_core::ipc::IpcCommand::SaveProfile {
+                profile: Box::new(self.state.profile.clone()),
+            };
+            if let Ok(resp) = self.ipc.send(save_cmd.clone()) {
+                self.state.apply_response(&resp, &save_cmd);
+                if matches!(resp.result, frameline_core::ipc::IpcResponseBody::Error { .. }) {
+                    return;
+                }
+            } else {
+                self.state
+                    .mark_daemon_offline("Could not reach frameline-daemon to save profile.".to_string());
+                return;
+            }
+        }
         let cmd = intent.into_ipc_command();
         match self.ipc.send(cmd.clone()) {
             Ok(resp) => self.state.apply_response(&resp, &cmd),
@@ -280,6 +301,14 @@ impl FramelineApp {
                 }
             });
         });
+
+        if let Some(err) = &self.state.last_error {
+            ui.add_space(6.0);
+            ui.colored_label(egui::Color32::from_rgb(240, 100, 100), format!("Error: {err}"));
+        } else if let Some(notice) = &self.state.last_notice {
+            ui.add_space(6.0);
+            ui.colored_label(egui::Color32::from_rgb(120, 215, 155), notice);
+        }
 
         ui.add_space(10.0);
 

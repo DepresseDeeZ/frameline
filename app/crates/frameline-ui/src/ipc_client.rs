@@ -233,6 +233,62 @@ impl IpcClient {
     pub fn cancel_metrics_subscription(&mut self) -> Result<ResponseEnvelope, IpcClientError> {
         self.subscribe_metrics(0, true)
     }
+
+    /// Ensures the sibling `frameline-daemon` binary is running so double-clicking
+    /// `frameline-ui` works as a single-click standalone app while preserving 0 B UI RAM on close.
+    ///
+    /// Resolves the daemon strictly from `std::env::current_exe()`'s parent directory (never via
+    /// `PATH` or a shell) and waits briefly for the local IPC endpoint to accept `healthcheck`.
+    pub fn ensure_daemon_running(&mut self) -> Result<bool, IpcClientError> {
+        if self.send(IpcCommand::Healthcheck).is_ok() {
+            return Ok(false);
+        }
+
+        let current = std::env::current_exe()
+            .map_err(|e| IpcClientError::Io(format!("cannot resolve current_exe: {e}")))?;
+        let dir = current
+            .parent()
+            .ok_or_else(|| IpcClientError::Io("current_exe has no parent directory".to_string()))?;
+        let daemon_name = if cfg!(windows) {
+            "frameline-daemon.exe"
+        } else {
+            "frameline-daemon"
+        };
+        let daemon_path = dir.join(daemon_name);
+        if !daemon_path.is_file() {
+            return Err(IpcClientError::Offline(format!(
+                "sibling daemon not found at {}",
+                daemon_path.display()
+            )));
+        }
+
+        let mut cmd = std::process::Command::new(&daemon_path);
+        cmd.arg("--foreground")
+            .stdin(std::process::Stdio::null())
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null());
+
+        #[cfg(windows)]
+        {
+            use std::os::windows::process::CommandExt;
+            const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+            const DETACHED_PROCESS: u32 = 0x0000_0008;
+            cmd.creation_flags(CREATE_NO_WINDOW | DETACHED_PROCESS);
+        }
+
+        cmd.spawn()
+            .map_err(|e| IpcClientError::Io(format!("failed spawning daemon: {e}")))?;
+
+        for _ in 0..20 {
+            std::thread::sleep(std::time::Duration::from_millis(100));
+            if self.send(IpcCommand::Healthcheck).is_ok() {
+                return Ok(true);
+            }
+        }
+        Err(IpcClientError::Offline(
+            "daemon spawned but IPC healthcheck timed out after 2 s".to_string(),
+        ))
+    }
 }
 
 fn read_framed_response<R: Read>(reader: &mut R) -> Result<Vec<u8>, IpcClientError> {
